@@ -1,19 +1,13 @@
 import { StatusCodes } from 'http-status-codes';
 import { spec } from 'pactum';
+import { OrderDto } from '../../src/dto/order.dto';
 
 const BASE_URL = 'https://backend.tallinn-learning.ee';
 const VALID_API_KEY = '1234567890123456';
 const INVALID_API_KEY = 'invalid-key';
 
 describe('PUT /test-orders/{id}', () => {
-  const updatedOrder = {
-    status: 'OPEN',
-    courierId: 1,
-    customerName: 'John',
-    customerPhone: '12345678',
-    comment: 'Updated order',
-    id: 1,
-  };
+  const updatedOrder = new OrderDto();
 
   it('should update an order with a valid ID and valid API key (200)', async () => {
     const response = await spec()
